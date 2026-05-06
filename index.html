@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BuffetPro Orçamentos</title>
+  <meta name="description" content="Gere orçamentos automáticos de buffet com PDF em poucos minutos." />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <nav><strong>BuffetPro</strong><span>Orçamentos automáticos</span></nav>
+    <section>
+      <div>
+        <p class="eyebrow">MVP para vendas de buffet</p>
+        <h1>Gere orçamento de buffet com comidas, equipe, cálculo automático e PDF.</h1>
+        <p>Preencha os dados do cliente e evento, selecione cardápio e funcionários, e entregue uma proposta profissional em segundos.</p>
+      </div>
+      <aside class="hero-card">
+        <span>Orçamento estimado</span>
+        <strong id="heroTotal">R$ 0,00</strong>
+        <small>Atualiza em tempo real</small>
+      </aside>
+    </section>
+  </header>
+
+  <main class="app-shell">
+    <form id="budgetForm" class="panel form-grid">
+      <h2>1. Dados do cliente e evento</h2>
+      <label>Nome do cliente<input id="clientName" required placeholder="Ex.: Ana Souza" /></label>
+      <label>Telefone / WhatsApp<input id="clientPhone" placeholder="(11) 99999-9999" /></label>
+      <label>E-mail<input id="clientEmail" type="email" placeholder="cliente@email.com" /></label>
+      <label>Endereço do evento<input id="address" required placeholder="Rua, número, bairro, cidade" /></label>
+      <label>Data<input id="eventDate" type="date" required /></label>
+      <label>Horário<input id="eventTime" type="time" required /></label>
+      <label>Convidados<input id="guests" type="number" min="1" value="80" required /></label>
+      <label>Duração da equipe (h)<input id="durationHours" type="number" min="4" value="5" /></label>
+      <label>Estilo da festa<select id="style"></select></label>
+      <label>Desconto (%)<input id="discount" type="number" min="0" max="40" value="0" /></label>
+    </form>
+
+    <section class="panel">
+      <div class="section-title"><h2>2. Escolha as comidas</h2><button id="selectRecommended" type="button">Selecionar sugestão</button></div>
+      <div id="foods" class="cards"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title"><h2>3. Funcionários do evento</h2><button id="suggestStaff" type="button">Sugerir equipe</button></div>
+      <div id="staff" class="staff-list"></div>
+    </section>
+
+    <section class="panel summary-panel">
+      <div>
+        <h2>4. Resumo do orçamento</h2>
+        <p id="proposalText">Selecione as opções para gerar o orçamento.</p>
+        <div id="summary" class="summary"></div>
+      </div>
+      <div class="actions">
+        <button id="generatePdf" type="button" class="primary">Gerar PDF do orçamento</button>
+        <button id="copySummary" type="button">Copiar resumo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>BuffetPro Orçamentos · Deploy via GitHub Pages · Desenvolvido por MatheusLTrindade</footer>
+</body>
+</html>

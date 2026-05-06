@@ -1,0 +1,13 @@
+{
+  "name": "buffet-orcamento",
+  "version": "1.0.0",
+  "description": "Sistema web para gerar orçamentos automáticos de buffet com PDF.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/calc.test.js",
+    "serve": "python3 -m http.server 4173"
+  },
+  "keywords": ["buffet", "orcamento", "pdf", "github-pages"],
+  "author": "MatheusLTrindade",
+  "license": "MIT"
+}
